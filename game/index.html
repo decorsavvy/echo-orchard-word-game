@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Echo Orchard</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main class="app" aria-label="Echo Orchard word game">
+      <header class="hero">
+        <div>
+          <p class="eyebrow">A small word game with a hidden echo</p>
+          <h1>Echo Orchard</h1>
+        </div>
+        <p class="hero-note">Find the letters first. Then arrange them by root, drift, and echo.</p>
+      </header>
+
+      <section class="layout">
+        <aside class="panel guide" aria-label="Rules, controls, and twist">
+          <h2>Rules</h2>
+          <ul>
+            <li>Guess the hidden five-letter orchard word in seven tries.</li>
+            <li>Every guess must be in the built-in word list.</li>
+            <li>Win by entering the exact word before guesses run out.</li>
+          </ul>
+
+          <h2>Controls</h2>
+          <ul>
+            <li>Type letters, or click the on-screen keyboard.</li>
+            <li>Press Enter to submit. Press Backspace to delete.</li>
+            <li>Use Hint after two guesses, or New Game to restart.</li>
+          </ul>
+
+          <h2>The twist</h2>
+          <p>
+            The game lights letters that are in the word, but it never reveals their positions.
+            <strong><span class="feedback-icon icon-rooted" aria-hidden="true"></span>Rooted</strong> counts letters already in the right place.
+            <strong><span class="feedback-icon icon-drifting" aria-hidden="true"></span>Drifting</strong> counts letters in the word but out of place.
+            <strong><span class="feedback-icon icon-echo" aria-hidden="true"></span>Echo</strong> compares the vowel pattern, so you solve by sound-shape as well as letters.
+          </p>
+          <p class="bonus-note"><span class="feedback-icon icon-bonus" aria-hidden="true"></span>Win in three guesses or fewer to harvest a bonus fruit for +200 points.</p>
+        </aside>
+
+        <section class="panel play" aria-label="Game board">
+          <div id="orchardVisual" class="orchard-visual" data-stage="0" aria-label="Orchard growth">
+            <div class="orchard-sky">
+              <div class="tree-canopy">
+                <span class="fruit fruit-1"></span>
+                <span class="fruit fruit-2"></span>
+                <span class="fruit fruit-3"></span>
+                <span class="fruit fruit-4"></span>
+                <span class="fruit fruit-5"></span>
+              </div>
+              <div class="tree-trunk"></div>
+              <div class="harvest-basket"></div>
+            </div>
+            <p id="orchardText" class="orchard-text">Orchard: buds are waiting for your first guess.</p>
+          </div>
+
+          <div class="board-head">
+            <h2>Your guess</h2>
+            <p id="statusLine">7 guesses left</p>
+          </div>
+
+          <div id="currentTiles" class="tiles" aria-label="Current guess"></div>
+          <p id="messageBox" class="message" aria-live="polite"></p>
+
+          <h3>Guess history</h3>
+          <div id="historyList" class="history"></div>
+
+          <div id="finishPanel" class="finish" hidden>
+            <h3 id="finishTitle">Round complete</h3>
+            <p id="finishText"></p>
+            <button id="playAgainButton" type="button">Play again</button>
+          </div>
+        </section>
+
+        <aside class="panel controls" aria-label="Keyboard and actions">
+          <h2>Keyboard</h2>
+          <p class="legend"><span class="swatch present"></span> in word <span class="swatch absent"></span> not in word</p>
+          <div id="keyboard" class="keyboard"></div>
+
+          <div class="actions">
+            <button id="enterButton" type="button">Enter</button>
+            <button id="deleteButton" type="button">Delete</button>
+            <button id="hintButton" type="button">Hint</button>
+            <button id="newGameButton" type="button">New Game</button>
+          </div>
+
+          <p id="hintText" class="hint"></p>
+          <p class="score-note">Score rewards fewer guesses. The echo hint costs 150 points. A win in three guesses or fewer adds a +200 bonus fruit.</p>
+        </aside>
+      </section>
+    </main>
+
+    <script type="module" src="./src/main.js"></script>
+  </body>
+</html>
