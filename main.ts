@@ -1,7 +1,7 @@
 // Echo Orchard hand-in: copy the playable game and its screenshots to the
 // grader output folder, then ask the vendored dossier builder for dossier.json.
 import { cpSync, existsSync, mkdirSync, writeFileSync } from "node:fs";
-import { dirname, join } from "node:path";
+import { basename, dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { buildDossier } from "./vendor/makefun-game.ts";
 
@@ -20,7 +20,12 @@ function copyFolder(name: string): void {
   const target = join(destination, name);
   mkdirSync(target, { recursive: true });
   if (existsSync(source)) {
-    cpSync(source, target, { recursive: true });
+    // Keep placeholder and OS metadata files (such as .gitkeep and
+    // .DS_Store) out of the grader output: only plain relative names belong.
+    cpSync(source, target, {
+      recursive: true,
+      filter: (src) => !basename(src).startsWith("."),
+    });
   }
 }
 
